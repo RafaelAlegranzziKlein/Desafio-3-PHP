@@ -1,65 +1,60 @@
-<?php
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+        <h2>3. Manipulação de Strings</h2>
 
-$texto = "Olá, mundo!";
-echo strlen($texto)."<br>";
-// Saída: 12
+        <?php
+        $mensagem = "Bom dia, Brasil!";
+        $frase = "O carro é vermelho.";
+        $nova_frase = str_replace("vermelho", "azul", $frase);
+        
+        $email = "contato_empresa@outlook.com";
+        $dominio = substr($email, 16);
+        $usuario = substr($email, 0, 15);
+        
+        $ip = "192.168.0.1";
+        $partes = explode(".", $ip);
+        
+        $frase_bug = "O desenvolvedor resolveu o bug hoje.";
+        $posicao = strpos($frase_bug, "bug");
+        ?>
 
-$frase = "Eu gosto de maçã.";
-$nova_frase = str_replace("maçã", "banana", $frase);
-echo $nova_frase."<br>";
-// Saída: Eu gosto de banana.
+        <div class="section-title">Tamanho, Substituição e Extração</div>
+        <div class="resultado-linha">
+            <span>Tamanho da frase (strlen):</span>
+            <span class="destaque"><?php echo strlen($mensagem); ?> caracteres</span>
+        </div>
+        <div class="resultado-linha">
+            <span>Troca de palavras (str_replace):</span>
+            <span class="destaque"><?php echo $nova_frase; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Domínio do e-mail (substr):</span>
+            <span class="destaque"><?php echo $dominio; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Usuário do e-mail (substr):</span>
+            <span class="destaque"><?php echo $usuario; ?></span>
+        </div>
 
-$email = "wesley12teste@gmail.com";
-$dominio = substr($email, 8); // Pega tudo a partir do índice 8
-echo $dominio."<br>";
-// Saída: gmail.com
-
-$usuario = substr($email, 0, 7); // Pega 7 caracteres a partir do índice 0
-echo $usuario."<br>";
-// Saída: wesley123teste
-
-$texto = "Isso não é Um TESTE";
-echo strtolower($texto)."<br>";
-// Saída: isso não é um teste
-
-$texto = "ISSO É UM TESTE";
-echo strtoupper($texto)."<br>";
-// Saída: ISSO É UM TESTE
-
-$nome = "Wesley";
-echo ucfirst($nome)."<br>";
-// Saída: Wesley
-
-$entrada = "   oi   ";
-$limpo = trim($entrada);
-echo $limpo."<br>";
-// Saída: oi
-
-$data = "27-04-2006";
-$partes = explode("-", $data);
-// $partes agora é um array: ["27", "04", "2006"]
-echo $partes[0]."<br>"; // Dia
-// Saída: 27
-
-$array = ["Maçã", "Banana", "Laranja"];
-$lista_compras = implode(", ", $array);
-echo $lista_compras."<br>";
-// Saída: Maçã, Banana, Laranja
-
-$frase = "O gato subiu no telhado.";
-$posicao = strpos($frase, "gato");
-
-if ($posicao !== false) {
-    echo "A palavra 'gato' foi encontrada na posição: " . $posicao;
-} else {
-    echo "A palavra 'gato' não foi encontrada. "."<br>";
-}
-// Saída: A palavra 'gato' foi encontrada na posição: 2
-
-$nome = "Isabella";
-$idade = 20;
-$texto = sprintf("<br>"."O nome dela é %s e ela tem %d anos.", $nome, $idade);
-echo $texto."<br>";
-// Saída: O nome dela é Isabella e ela tem 20 anos.
-
-?>
+        <div class="section-title">Busca e Arrays (strpos / explode)</div>
+        <div class="resultado-linha">
+            <span>Posição da palavra 'bug':</span>
+            <span class="destaque"><?php echo ($posicao !== false) ? $posicao : "Não encontrada"; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Primeiro octeto do IP (explode):</span>
+            <span class="destaque"><?php echo $partes[0]; ?></span>
+        </div>
+    </div>
+    </div>
+</body>
+</html>

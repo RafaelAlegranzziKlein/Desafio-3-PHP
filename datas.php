@@ -1,50 +1,60 @@
-<?php
 
-// Data e hora atuais
-$agora = new DateTime();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class = "container">
+<div class="card">
+        <h2>2. Trabalhando com Datas (DateTime)</h2>
 
-// Uma data específica
-$natal = new DateTime('2025-12-25');
+        <?php
+        $instante_atual = new DateTime();
+        $dia_de_hoje = new DateTime();
+        
+        $dia_de_hoje->modify('+3 months');
+        $data_futura = $dia_de_hoje->format('d/m/Y');
 
-$agora = new DateTime();
+        $dia_de_hoje->modify('-15 days'); // Aplica -15 dias sobre os +3 meses
+        $data_modificada = $dia_de_hoje->format('d/m/Y');
 
-// Formato Brasileiro
-echo $agora->format('d/m/Y H:i:s')."<br>";
-// Saída: 29/10/2025 20:14:15 (ou a hora atual)
+        $inicio_projeto = new DateTime('2022-03-10');
+        $hoje_diff = new DateTime();
+        $tempo_decorrido = $hoje_diff->diff($inicio_projeto);
+        ?>
 
-// Formato de Banco de Dados (ISO 8601)
-echo $agora->format('Y-m-d H:i:s')."<br>";
-// Saída: 2025-10-29 20:14:15
+        <div class="section-title">Formatos de Data</div>
+        <div class="resultado-linha">
+            <span>Formato Brasileiro:</span>
+            <span class="destaque"><?php echo $instante_atual->format('d/m/Y H:i:s'); ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Formato Banco de Dados:</span>
+            <span class="destaque"><?php echo $instante_atual->format('Y-m-d H:i:s'); ?></span>
+        </div>
 
-$hoje = new DateTime();
-echo "Hoje é: " . $hoje->format('d/m/Y') . "<br>";
-
-// Adiciona 10 dias
-$hoje->modify('+10 days');
-echo "Daqui a 10 dias será: " . $hoje->format('d/m/Y') . "<br>";
-
-// Subtrai 1 mês
-$hoje->modify('-1 month');
-echo "Um mês atrás era: " . $hoje->format('d/m/Y') . "<br>";
-
-$data_nascimento = new DateTime('1990-05-15');
-$hoje = new DateTime();
-
-$intervalo = $hoje->diff($data_nascimento);
-
-// O $intervalo é um objeto DateInterval
-echo "Você tem " . $intervalo->y . " anos."."<br>";
-// Saída: Você tem 35 anos.
-
-// Você também pode ver a diferença total em dias
-echo "Diferença total de dias: " . $intervalo->days."<br>";
-
-$data_string = '20/03/2026';
-$formato = 'd/m/Y'; // Informa ao PHP como a string está formatada
-
-$data_obj = DateTime::createFromFormat($formato, $data_string);
-
-echo "O ano é: " . $data_obj->format('Y')."<br>";
-// Saída: O ano é: 2026
-
-?>
+        <div class="section-title">Modificação e Intervalos</div>
+        <div class="resultado-linha">
+            <span>Daqui a 3 meses será:</span>
+            <span class="destaque"><?php echo $data_futura; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Subtraindo 15 dias:</span>
+            <span class="destaque"><?php echo $data_modificada; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Anos decorridos do projeto:</span>
+            <span class="destaque"><?php echo $tempo_decorrido->y; ?> anos</span>
+        </div>
+        <div class="resultado-linha">
+            <span>Total em dias:</span>
+            <span class="destaque"><?php echo $tempo_decorrido->days; ?> dias</span>
+        </div>
+    </div>
+    </div>
+</body>
+</html>

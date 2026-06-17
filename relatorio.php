@@ -1,96 +1,88 @@
-<?php
-/*
- * EXEMPLO REAL: Processamento e Relatório de Cliente
- *
- * Este script pega dados brutos de um usuário, limpa-os,
- * faz cálculos (idade, estatísticas de compras) e
- * exibe um relatório formatado.
- */
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados PHP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-// --- 1. DADOS BRUTOS (Simulando um formulário ou banco de dados) ---
+<div class="container">
 
-$dados_brutos = [
-    'nome'     => '   Isabella da Silva   ',
-    'email'    => 'isabella.silva@gmail.com',
-    'nasc'     => '27/04/2006',
-    'compras'  => '1000.00, 67.00, 26.50, 300.00, 99.99' // Compras como uma única string
-];
+    <div class="card">
+        <h2>Processamento de Dados</h2>
+        
+        <?php
+        // --- 1. DADOS BRUTOS ---
+        $dados_brutos = [
+            'nome'     => '   Rafael Alegranzzi Klein   ',
+            'email'    => 'RafaelAlegranzzi@gmail.com',
+            'nasc'     => '12/08/2000',
+            'compras'  => '450.50, 120.00, 89.90, 2500.00, 15.75, 60.00'
+        ];
 
-echo "--- DADOS BRUTOS --- <br>";
-print_r($dados_brutos);
-echo "<br>--- INICIANDO PROCESSAMENTO --- <br><br>";
+        echo "<div class='section-title'>Dados Brutos do Sistema</div>";
+        echo "<pre>";
+        print_r($dados_brutos);
+        echo "</pre>";
 
-// --- 2. PROCESSAMENTO COM FUNÇÕES DE STRING ---
+        // Processamento (oculto na tela, apenas lógica)
+        $nome_limpo = trim($dados_brutos['nome']);
+        $nome_formatado = ucwords(strtolower($nome_limpo));
+        $email_limpo = strtolower($dados_brutos['email']);
+        $compras_array = explode(',', $dados_brutos['compras']);
+        
+        $hoje = new DateTime();
+        $data_nascimento = DateTime::createFromFormat('d/m/Y', $dados_brutos['nasc']);
+        $idade = $hoje->diff($data_nascimento)->y;
 
-// trim(): Remove espaços do início e fim
-$nome_limpo = trim($dados_brutos['nome']);
+        $total_de_compras = count($compras_array);
+        $valor_total_gasto = array_sum($compras_array);
+        $maior_compra = max($compras_array);
+        $menor_compra = min($compras_array);
+        $media_gasto = ($total_de_compras > 0) ? round($valor_total_gasto / $total_de_compras, 2) : 0;
+        ?>
+    </div>
 
-// strtolower(): Converte tudo para minúsculo
-$nome_lower = strtolower($nome_limpo);
-$email_limpo = strtolower($dados_brutos['email']);
+    <div class="card">
+        <h2>Relatório do Cliente</h2>
+        <div class="section-title">Gerado em: <?php echo $hoje->format('d/m/Y H:i:s'); ?></div>
+        
+        <div class="resultado-linha">
+            <span><strong>Nome:</strong> <?php echo $nome_formatado; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span><strong>E-mail:</strong> <?php echo $email_limpo; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span><strong>Idade:</strong> <?php echo $idade; ?> anos</span>
+        </div>
 
-// ucwords(): Converte a primeira letra de cada palavra para maiúsculo
-$nome_formatado = ucwords($nome_lower);
+        <div class="section-title">Estatísticas Financeiras</div>
 
-// explode(): "Explode" a string de compras em um ARRAY, usando a vírgula
-$compras_array = explode(',', $dados_brutos['compras']);
+        <div class="resultado-linha">
+            <span>Total de pedidos:</span>
+            <span class="destaque"><?php echo $total_de_compras; ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Valor total gasto:</span>
+            <span class="destaque">R$ <?php echo number_format($valor_total_gasto, 2, ',', '.'); ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Média por pedido:</span>
+            <span class="destaque">R$ <?php echo number_format($media_gasto, 2, ',', '.'); ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Maior compra:</span>
+            <span class="destaque">R$ <?php echo number_format($maior_compra, 2, ',', '.'); ?></span>
+        </div>
+        <div class="resultado-linha">
+            <span>Menor compra:</span>
+            <span class="destaque">R$ <?php echo number_format($menor_compra, 2, ',', '.'); ?></span>
+        </div>
+    </div>
 
+</div>
 
-// --- 3. PROCESSAMENTO COM FUNÇÕES DE DATA E HORA (DateTime) ---
-
-// Pega a data e hora de agora
-$hoje = new DateTime();
-
-// DateTime::createFromFormat(): Converte a string (formato BR) para um objeto Data
-$data_nascimento = DateTime::createFromFormat('d/m/Y', $dados_brutos['nasc']);
-
-// diff(): Calcula a diferença (intervalo) entre as duas datas
-$intervalo = $hoje->diff($data_nascimento);
-
-// Pega a propriedade 'y' (anos) do intervalo
-$idade = $intervalo->y;
-
-
-// --- 4. PROCESSAMENTO COM FUNÇÕES DE ARRAY E MATEMÁTICA ---
-
-// count(): Conta quantos itens (compras) existem no array
-$total_de_compras = count($compras_array);
-
-// array_sum(): Soma todos os valores do array (função de array matemática)
-$valor_total_gasto = array_sum($compras_array);
-
-// max() e min(): Encontram o maior e o menor valor no array
-$maior_compra = max($compras_array);
-$menor_compra = min($compras_array);
-
-// round(): Arredonda o valor da média de gastos
-$media_gasto = 0;
-if ($total_de_compras > 0) {
-    // Cálculo de média simples
-    $media_gasto = round($valor_total_gasto / $total_de_compras, 2);
-}
-
-
-// --- 5. GERAÇÃO DO RELATÓRIO (Strings e Números) ---
-
-echo "--- RELATÓRIO DO CLIENTE GERADO EM " . $hoje->format('d/m/Y H:i:s') . " ---<br>";
-
-// sprintf(): Monta uma string formatada, substituindo os coringas (%s, %d, %f)
-$relatorio_pessoal = sprintf(
-    "Nome: %s<br>E-mail: %s<br>Idade: %d anos<br>",
-    $nome_formatado,
-    $email_limpo,
-    $idade
-);
-echo $relatorio_pessoal;
-
-echo "--- ESTATÍSTICAS DE COMPRAS ---<br>";
-
-// number_format(): Formata os números para o padrão monetário brasileiro
-echo "Total de pedidos: " . $total_de_compras . "<br>";
-echo "Valor total gasto: R$ " . number_format($valor_total_gasto, 2, ',', '.') . "<br>";
-echo "Média por pedido: R$ " . number_format($media_gasto, 2, ',', '.') . "<br>";
-echo "Maior compra: R$ " . number_format($maior_compra, 2, ',', '.') . "<br>";
-echo "Menor compra: R$ " . number_format($menor_compra, 2, ',', '.') . "<br>";
-
-?>
+</body>
+</html>
